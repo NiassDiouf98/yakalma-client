@@ -1,59 +1,31 @@
-# YakalmaClient
+# Yakalma — espace client
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+Interface client de Yakalma, une application de restaurant : le client ouvre le menu d'un restaurant, filtre les plats, consulte le détail d'un plat et l'ajoute à sa commande.
 
-## Development server
+## Fonctionnalités
 
-To start a local development server, run:
+- menu d'un restaurant chargé depuis l'API à partir de son identifiant (`/restaurant/:restaurantId`) ;
+- filtres sur les plats ;
+- page de détail d'un plat (`/dish/:id`) ;
+- ajout à la commande avec messages de confirmation ou d'erreur.
 
-```bash
-ng serve
+## Structure
+
+```
+src/app/pages/        accueil (menu), détail d'un plat
+src/app/components/   liste du menu, filtres, détail, notifications
+src/app/core/         services (plats, restaurants), modèles, intercepteurs, guards
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancer en local
 
 ```bash
-ng generate component component-name
+npm install
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Puis ouvrir http://localhost:4200/restaurant/<id-du-restaurant>.
 
-```bash
-ng generate --help
-```
+## Technologies
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Angular 20, TypeScript, Tailwind CSS
